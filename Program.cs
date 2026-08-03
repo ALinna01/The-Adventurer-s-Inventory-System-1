@@ -21,7 +21,24 @@ List<string> userInventory = new List<string>();
      switch (menuOption)
     {
         case 1:
+        if (userInventory.Count == 0)
+            {
+                Console.WriteLine("Inventory: <Empty>"); //alterantive choice so case doesn't break "without reason"
+                Console.ReadLine();
+            }
+        else
+        {
+
             Console.WriteLine("Inventory:");
+            foreach (string item in userInventory)
+            {    
+                Console.WriteLine($"- {item}"); //prints all current items inside userInventory
+                
+            }
+
+            Console.ReadLine(); //sytem prints all item after which user can move on
+        }
+
             break;
         case 2:
             Console.WriteLine("Buy an Item");
