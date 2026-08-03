@@ -1,11 +1,15 @@
 ﻿using System;
 using System.Collections.Generic;
 
-List<string> inventory = new List<string>();
+//StoreInventory is a list items user can buy from shop
+List<string> storeInventory = new List<string>{"Sword", "Longsword", "Potion", "Shield", "Apple", "Small Axe", "Battle-axe"};
+
+//userInventory is a list of items inside user inventory
+List<string> userInventory = new List<string>();
 
 
    
-    Console.WriteLine("Main Menu:\n1. Inventory\n2. Add an Item\n3. Drop an Item\n4. Exit Game");
+    Console.WriteLine("Main Menu:\n1. Inventory\n2. Buy an Item\n3. Sell an Item\n4. Exit Game");
     
 //user input can be 1-4 and nothing else, otherwise "wrong Input!" will be printed.
     int menuOption;
@@ -17,13 +21,13 @@ List<string> inventory = new List<string>();
      switch (menuOption)
     {
         case 1:
-            Console.WriteLine("Inventory");
+            Console.WriteLine("Inventory:");
             break;
         case 2:
-            Console.WriteLine("Add an Item");
+            Console.WriteLine("Buy an Item");
             break;
         case 3:
-            Console.WriteLine("Drop an Item");
+            Console.WriteLine("Sell an Item");
             break;
         case 4:
             Console.WriteLine("Exit Game");
