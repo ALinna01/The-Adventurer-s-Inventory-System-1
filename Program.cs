@@ -81,6 +81,8 @@ List<string> userInventory = new List<string>();
             }
             else
             {
+                Console.WriteLine("Sell item:");
+                
                 for (int i = 0; i < userInventory.Count; i++)
                 {
                     Console.WriteLine($"{i}: {userInventory[i]}"); //prints all current items inside userInventory NUMBERED!!!
