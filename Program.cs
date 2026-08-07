@@ -37,8 +37,10 @@ List<string> userInventory = new List<string>();
             foreach (string item in userInventory)
             {    
                 Console.WriteLine($"- {item}"); //prints all current items inside userInventory   
+                Console.ReadLine(); //system prints all item after which user can move on     
             }
-                Console.ReadLine(); //system prints all item after which user can move on
+
+
         }
 
             break;
@@ -68,7 +70,35 @@ List<string> userInventory = new List<string>();
         }
             break;
         case 3:
-            Console.WriteLine("Sell an Item");
+            if (userInventory.Count == 0)
+            {
+                Console.WriteLine("Inventory: <Empty>"); //alterantive choice so case doesn't break "without reason"
+                Console.ReadLine();
+            }
+            else
+            {
+                for (int i = 0; i < userInventory.Count; i++)
+                {
+                    Console.WriteLine($"{i}: {userInventory[i]}"); //prints all current items inside userInventory NUMBERED!!!
+                }
+
+                 int userOption;
+                while (int.TryParse(Console.ReadLine(), out userOption) == false ) //checks that user input is a number
+                {
+                Console.WriteLine("Wrong Input!");
+                }
+                int windex = userOption; 
+
+                if (windex >= 0 && windex < userInventory.Count)
+                {
+                string chosenItem = userInventory[windex]; 
+                userInventory.RemoveAt(windex);
+                
+
+            Console.WriteLine($"{chosenItem} was removed to your inventory.");
+                }
+            }
+
             break;
         case 4:
             Console.WriteLine("Exit Game");
