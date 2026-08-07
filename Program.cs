@@ -37,24 +37,24 @@ List<string> userInventory = new List<string>();
             foreach (string item in userInventory)
             {    
                 Console.WriteLine($"- {item}"); //prints all current items inside userInventory   
-                Console.ReadLine(); //system prints all item after which user can move on     
             }
+                Console.ReadLine(); //system prints all item after which user can move on     
 
 
         }
 
             break;
         case 2:
-            for (int i = 1; i < storeInventory.Count; i++)
+            for (int i = 0; i < storeInventory.Count; i++)
             {
-                Console.WriteLine($"{i}: {storeInventory[i]}"); //prints all current items inside storeInventory NUMBERED!!!
+                Console.WriteLine($"{i + 1}: {storeInventory[i]}"); //prints all current items inside storeInventory NUMBERED!!!
             }
                 int shopOption;
                 while (int.TryParse(Console.ReadLine(), out shopOption) == false ) //checks that user input is a number
                 {
                 Console.WriteLine("Wrong Input!");
                 }
-                int index = shopOption; 
+                int index = shopOption - 1; 
 
                 if (index >= 0 && index < storeInventory.Count)
                 {
