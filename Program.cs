@@ -8,7 +8,11 @@ List<string> storeInventory = new List<string>{"Sword", "Longsword", "Potion", "
 //userInventory is a list of items inside user inventory
 List<string> userInventory = new List<string>();
 
-   
+   bool isRunning = true;
+   while (isRunning)
+{
+    
+
     Console.WriteLine("Main Menu:\n1. Inventory\n2. Buy an Item\n3. Sell an Item\n4. Exit Game");
     
 //user input can be 1-4 and nothing else, otherwise "wrong Input!" will be printed.
@@ -48,7 +52,7 @@ List<string> userInventory = new List<string>();
                 {
                 Console.WriteLine("Wrong Input!");
                 }
-                int index = shopOption -1; 
+                int index = shopOption; 
 
                 if (index >= 0 && index < storeInventory.Count)
                 {
@@ -68,8 +72,10 @@ List<string> userInventory = new List<string>();
             break;
         case 4:
             Console.WriteLine("Exit Game");
+            isRunning = false;
             break;
     }
+}
 
 
    
