@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Linq;
 
 //StoreInventory is a list items user can buy from shop
 List<string> storeInventory = new List<string>{"Sword", "Longsword", "Potion", "Shield", "Apple", "Small Axe", "Battle-axe"};
@@ -34,12 +35,15 @@ List<string> userInventory = new List<string>();
         {
 
             Console.WriteLine("Inventory:");
-            foreach (string item in userInventory)
-            {    
-                Console.WriteLine($"- {item}"); //prints all current items inside userInventory   
-            }
-                Console.ReadLine(); //system prints all item after which user can move on     
 
+            //groups identic item together
+            var groupedInventory = userInventory.GroupBy(item => item);
+            
+            foreach (var group in groupedInventory)
+            {    
+                Console.WriteLine($"- {group.Count()}x {group.Key}"); //prints all current items inside userInventory   
+            }
+                Console.ReadLine(); //system prints all item after which user can move on
 
         }
 
