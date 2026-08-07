@@ -82,28 +82,33 @@ List<string> userInventory = new List<string>();
             else
             {
                 Console.WriteLine("Sell item:");
-                
-                for (int i = 0; i < userInventory.Count; i++)
-                {
-                    Console.WriteLine($"{i}: {userInventory[i]}"); //prints all current items inside userInventory NUMBERED!!!
-                }
 
-                 int userOption;
-                while (int.TryParse(Console.ReadLine(), out userOption) == false ) //checks that user input is a number
-                {
-                Console.WriteLine("Wrong Input!");
-                }
-                int windex = userOption; 
+                var groupedMenu = userInventory.GroupBy(item => item).ToList();
 
-                if (windex >= 0 && windex < userInventory.Count)
-                {
-                string chosenItem = userInventory[windex]; 
-                userInventory.RemoveAt(windex);
-                
-
-            Console.WriteLine($"{chosenItem} was removed to your inventory.");
-                }
+                for (int i = 0; i < groupedMenu.Count; i++)
+            {
+                // groupedMenu[i].Count() gets the amount
+                // groupedMenu[i].Key gets the name
+                    Console.WriteLine($"{i + 1}: {groupedMenu[i].Count()}x {groupedMenu[i].Key}");
             }
+            int userOption;
+                while (int.TryParse(Console.ReadLine(), out userOption) == false) 
+                {
+                    Console.WriteLine("Wrong Input! Please enter a number.");
+                }
+                int windex = userOption - 1;
+
+            if (windex >= 0 && windex < groupedMenu.Count)
+            {
+                // 2. Find the NAME of the item they selected (e.g. "Potion")
+                string chosenItem = groupedMenu[windex].Key;
+                
+                // 3. Remove by NAME! .Remove() deletes exactly one copy of that name from the main list.
+                userInventory.Remove(chosenItem); 
+                
+                Console.WriteLine($"One {chosenItem} was removed.");
+            }
+                }
 
             break;
         case 4:
